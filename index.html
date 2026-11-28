@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Princess Party Palace 👑</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;800&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Noto Sans KR',sans-serif;
+ color:#794466;
+ background:linear-gradient(135deg,#fff0f7,#f4eaff,#fff5fa);
+ min-height:100vh;
+}
+header{
+ text-align:center;
+ padding:35px 15px 25px;
+ background:linear-gradient(135deg,#f6b8d8,#d9b8f5);
+ color:white;
+ border-bottom:5px solid #fff;
+}
+header h1{
+ font-family:'Jua',sans-serif;
+ font-size:clamp(30px,6vw,48px);
+ margin:5px;
+ text-shadow:2px 3px 5px #bd80b5;
+}
+header p{font-size:15px}
+nav{
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;padding:15px;
+}
+button{
+ border:0;cursor:pointer;
+ font-family:inherit;font-size:15px;
+ transition:.2s;
+}
+button:hover{transform:translateY(-3px);filter:brightness(1.04)}
+.navbtn,.musicbtn{
+ padding:12px 19px;border-radius:30px;
+ background:white;color:#b35c91;
+ box-shadow:0 3px 10px #e8c4dc;
+}
+.container{max-width:1050px;margin:auto;padding:15px}
+.hero{
+ background:#ffffffc9;border:3px solid white;
+ border-radius:28px;text-align:center;
+ padding:30px 15px;margin:10px 0 25px;
+ box-shadow:0 8px 25px #e8c8e4;
+}
+.hero .crown{font-size:60px}
+.hero h2{font-family:'Jua';font-size:30px;color:#ca72a5}
+.hero p{line-height:1.8}
+.cards{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:17px;
+}
+.game{
+ background:white;border:3px solid #f8d9ec;
+ border-radius:23px;padding:22px 12px;
+ text-align:center;box-shadow:0 5px 14px #e8cce1;
+}
+.game .emoji{font-size:48px}
+.game h3{font-family:'Jua';font-size:23px;margin:8px}
+.game p{font-size:13px;color:#a17a9b}
+.play{
+ background:linear-gradient(120deg,#f4a9d0,#c7a8ef);
+ color:white;padding:11px 25px;
+ border-radius:25px;font-weight:bold;
+}
+.panel{
+ background:white;border:3px solid #f5d5e9;
+ border-radius:25px;padding:22px;
+ margin-top:20px;display:none;
+}
+.panel h2{font-family:'Jua';color:#c16eaa}
+.back{background:#f8e2f1;color:#a64d83;
+ padding:10px 20px;border-radius:20px}
+input{
+ padding:12px;border:2px solid #efcde3;
+ border-radius:12px;font-size:16px;
+ width:100%;max-width:300px;
+}
+.action{
+ background:#d88dbb;color:white;
+ padding:12px 20px;border-radius:15px;margin:5px;
+}
+#board{
+ display:grid;grid-template-columns:repeat(15,1fr);
+ width:min(90vw,450px);aspect-ratio:1;
+ margin:15px auto;background:#e9c58c;
+ padding:4px;gap:1px;
+}
+.cell{
+ background:#f5dfb8;border:1px solid #cba977;
+ display:flex;align-items:center;justify-content:center;
+ font-size:clamp(10px,3vw,22px);
+ cursor:pointer;aspect-ratio:1;
+}
+.result{text-align:center;font-size:19px;font-weight:bold;color:#c16eaa}
+footer{text-align:center;padding:35px;color:#b77da7}
+.hidden{display:none!important}
+@media(max-width:500px){
+ .cards{grid-template-columns:1fr}
+ header{padding:25px 10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div style="font-size:35px">🎀 💎 👑 💎 🎀</div>
+ <h1>Princess Party Palace</h1>
+ <p>공주님들의 반짝반짝 게임 궁전</p>
+ <button class="musicbtn" onclick="toggleMusic()" id="musicBtn">
+ 🎵 음악 켜기
+ </button>
+</header>
+
+<nav>
+ <button class="navbtn" onclick="home()">🏰 홈</button>
+ <button class="navbtn" onclick="room()">💌 게임방</button>
+ <button class="navbtn" onclick="showRanking()">🏆 랭킹</button>
+</nav>
+
+<main class="container">
+
+<section id="home">
+ <div class="hero">
+  <div class="crown">👸🏻</div>
+  <h2>어서 와, 사랑스러운 공주님!</h2>
+  <p>친구들과 함께 신나는 게임 파티를 즐겨봐!<br>
+  오늘의 주인공은 바로 너야 ✨</p>
+  <div>🌷 💗 🦢 💗 🌷</div>
+ </div>
+
+ <h2 style="text-align:center;font-family:Jua;color:#c16eaa">
+  💖 궁전의 게임 목록 💖
+ </h2>
+
+ <div class="cards">
+  <div class="game">
+   <div class="emoji">🎲</div>
+   <h3>윷놀이</h3>
+   <p>윷을 던지고 말판을 달려보자!</p>
+   <button class="play" onclick="openGame('yut')">게임 시작</button>
+  </div>
+  <div class="game">
+   <div class="emoji">💜</div>
+   <h3>오목</h3>
+   <p>먼저 다섯 개를 이어보자!</p>
+   <button class="play" onclick="openGame('omok')">게임 시작</button>
+  </div>
+  <div class="game">
+   <div class="emoji">🃏</div>
+   <h3>원카드</h3>
+   <p>마지막 카드 한 장의 주인공은?</p>
+   <button class="play" onclick="openGame('card')">게임 시작</button>
+  </div>
+  <div class="game">
+   <div class="emoji">🤖</div>
+   <h3>AI 대결</h3>
+   <p>인공지능 공주에게 도전!</p>
+   <button class="play" onclick="openGame('ai')">도전하기</button>
+  </div>
+ </div>
+</section>
+
+<section id="roomPanel" class="panel">
+ <button class="back" onclick="home()">← 돌아가기</button>
+ <h2>💌 친구들과 게임방 만들기</h2>
+ <p>친구들과 함께할 방을 만들어보자!</p>
+ <input id="nickname" placeholder="공주 닉네임 입력">
+ <p><button class="action" onclick="createRoom()">👑 방 만들기</button></p>
+ <div id="roomResult" class="result"></div>
+ <p style="font-size:13px;color:#a17a9b">
+ 최대 5명까지 참여하는 온라인 게임방 디자인입니다.
+ 실제 다른 컴퓨터와 연결하려면 서버 설정이 필요합니다.
+ </p>
+</section>
+
+<section id="gamePanel" class="panel">
+ <button class="back" onclick="home()">← 게임 목록</button>
+ <div id="gameContent"></div>
+</section>
+
+<section id="rankPanel" class="panel">
+ <button class="back" onclick="home()">← 돌아가기</button>
+ <h2>🏆 공주님들의 명예의 전당</h2>
+ <div id="rankList">아직 기록이 없어요. 첫 번째 우승자가 되어봐! 💗</div>
+</section>
+
+</main>
+
+<footer>
+ ✨ Princess Party Palace ✨<br>
+ Made with Love 💗
+</footer>
+
+<script>
+let audioCtx=null;
+let musicTimer=null;
+let musicOn=false;
+
+function toggleMusic(){
+ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ musicOn=!musicOn;
+ document.getElementById('musicBtn').textContent=musicOn?'🎵 음악 끄기':'🎵 음악 켜기';
+ if(musicOn){
+  audioCtx.resume();
+  playMusic();
+ }else{
+  clearTimeout(musicTimer);
+ }
+}
+function playMusic(){
+ if(!musicOn)return;
+ const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,659.25];
+ let i=0;
+ function note(){
+  if(!musicOn)return;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type='sine';
+  osc.frequency.value=notes[i%notes.length];
+  gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.06,audioCtx.currentTime+.05);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.7);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+.7);
+  i++;
+  musicTimer=setTimeout(note,650);
+ }
+ note();
+}
+
+function hideAll(){
+ ['home','roomPanel','gamePanel','rankPanel'].forEach(id=>
+ document.getElementById(id).style.display='none');
+}
+function home(){hideAll();document.getElementById('home').style.display='block'}
+function room(){hideAll();document.getElementById('roomPanel').style.display='block'}
+function showRanking(){hideAll();document.getElementById('rankPanel').style.display='block'}
+
+function createRoom(){
+ const name=document.getElementById('nickname').value.trim();
+ if(!name){alert('공주 닉네임을 입력해줘!');return}
+ const code=Math.random().toString(36).substring(2,8).toUpperCase();
+ document.getElementById('roomResult').innerHTML=
+ `👑 ${name} 공주님의 방<br><br>방 코드: <b>${code}</b><br>
+ <small>현재는 화면 시연용 방 코드입니다.</small>`;
+}
+
+function openGame(type){
+ hideAll();
+ document.getElementById('gamePanel').style.display='block';
+ const area=document.getElementById('gameContent');
+ if(type==='yut') yutGame(area);
+ if(type==='omok'||type==='ai') omokGame(area,type==='ai');
+ if(type==='card') cardGame(area);
+}
+
+// 윷놀이
+function yutGame(area){
+ area.innerHTML=`
+ <h2>🎲 공주들의 윷놀이</h2>
+ <p>윷을 던져서 나온 결과를 확인해봐!</p>
+ <div style="font-size:70px" id="yutEmoji">🪵🪵🪵🪵</div>
+ <div class="result" id="yutResult">윷을 던져보세요!</div>
+ <button class="action" onclick="throwYut()">🎲 윷 던지기</button>
+ <p>※ 윷 결과를 체험하는 미니게임입니다.</p>`;
+}
+function throwYut(){
+ const results=[
+ ['도','1칸','🐷'],['개','2칸','🐶'],
+ ['걸','3칸','🐑'],['윷','4칸','🎉'],
+ ['모','5칸','🐴']
+ ];
+ const r=results[Math.floor(Math.random()*results.length)];
+ document.getElementById('yutEmoji').textContent=r[2];
+ document.getElementById('yutResult').textContent=
+ r[0]+'! '+r[1]+' 이동! 💗';
+}
+
+// 오목
+let board=[],turn=1,finished=false,vsAI=false;
+function omokGame(area,ai){
+ vsAI=ai;turn=1;finished=false;
+ board=Array.from({length:15},()=>Array(15).fill(0));
+ area.innerHTML=`
+ <h2>${ai?'🤖 AI 공주와 오목 대결':'💜 오목 대결'}</h2>
+ <p id="omokStatus" class="result">분홍 공주 차례! 💗</p>
+ <div id="board"></div>
+ <button class="action" onclick="resetOmok()">다시 시작</button>
+ <p style="text-align:center">분홍색 ● 와 보라색 ● 로 다섯 개를 이어보세요.</p>`;
+ drawBoard();
+}
+function drawBoard(){
+ const el=document.getElementById('board');
+ if(!el)return;
+ el.innerHTML='';
+ for(let r=0;r<15;r++)for(let c=0;c<15;c++){
+  const cell=document.createElement('div');
+  cell.className='cell';
+  cell.textContent=board[r][c]===1?'🌸':board[r][c]===2?'💜':'';
+  cell.onclick=()=>move(r,c);
+  el.appendChild(cell);
+ }
+}
+function move(r,c){
+ if(finished||board[r][c])return;
+ board[r][c]=turn;drawBoard();
+ if(checkWin(r,c,turn)){
+  finished=true;
+  document.getElementById('omokStatus').textContent=
+  (turn===1?'분홍 공주':'보라 공주')+' 승리! 👑';
+  return;
+ }
+ turn=turn===1?2:1;
+ document.getElementById('omokStatus').textContent=
+ turn===1?'분홍 공주 차례! 🌸':'보라 공주 차례! 💜';
+ if(vsAI&&turn===2)setTimeout(aiMove,400);
+}
+function checkWin(r,c,p){
+ const dirs=[[1,0],[0,1],[1,1],[1,-1]];
+ return dirs.some(([dr,dc])=>{
+  let n=1;
+  for(let s of [-1,1]){
+   let y=r+dr*s,x=c+dc*s;
+   while(y>=0&&y<15&&x>=0&&x<15&&board[y][x]===p){
+    n++;y+=dr*s;x+=dc*s;
+   }
+  }
+  return n>=5;
+ });
+}
+function aiMove(){
+ if(finished)return;
+ let choices=[];
+ for(let r=0;r<15;r++)for(let c=0;c<15;c++){
+  if(!board[r][c]){
+   let score=0;
+   for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
+    let y=r+dr,x=c+dc;
+    if(y>=0&&y<15&&x>=0&&x<15&&board[y][x])score++;
+   }
+   choices.push({r,c,score});
+  }
+ }
+ choices.sort((a,b)=>b.score-a.score);
+ let best=choices.filter(x=>x.score===choices[0]?.score);
+ let m=best[Math.floor(Math.random()*best.length)];
+ if(m){turn=2;move(m.r,m.c)}
+}
+function resetOmok(){
+ omokGame(document.getElementById('gameContent'),vsAI);
+}
+
+// 원카드 미니 체험
+let cards=[];
+function cardGame(area){
+ cards=Array.from({length:5},()=>Math.ceil(Math.random()*13));
+ area.innerHTML=`
+ <h2>🃏 공주들의 원카드</h2>
+ <p>카드를 뽑아보세요! 가장 높은 숫자가 오늘의 행운 카드!</p>
+ <div id="cards" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"></div>
+ <div class="result" id="cardResult">카드를 선택해봐! 💗</div>
+ <button class="action" onclick="newCards()">새 카드 받기</button>
+ <p>※ 현재는 카드 뽑기 체험 버전입니다.</p>`;
+ newCards();
+}
+function newCards(){
+ cards=Array.from({length:5},()=>Math.ceil(Math.random()*13));
+ const box=document.getElementById('cards');
+ box.innerHTML='';
+ cards.forEach((n,i)=>{
+  const b=document.createElement('button');
+  b.textContent=['♠','♥','♦','♣'][i%4]+' '+n;
+  b.style.cssText='background:#fff0f7;color:#b15d92;border:2px solid #edc1dc;border-radius:15px;padding:20px 13px;font-size:23px';
+  b.onclick=()=>document.getElementById('cardResult').textContent=
+   n>=11?'대단해! 행운의 카드야! 👑':n>=7?'좋은 카드야! 🌸':'다음에는 더 좋은 카드가 나올 거야! 💗';
+  box.appendChild(b);
+ });
+}
+
+home();
+</script>
+</body>
+</html>
